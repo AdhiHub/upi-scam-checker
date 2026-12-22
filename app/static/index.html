@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPI Scam Checker — check before you pay</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>UPI Scam Checker</h1>
+    <p class="tagline">Paste a UPI ID or phone number before you pay a stranger. Takes two seconds.</p>
+
+    <form id="check-form" class="card">
+      <label for="identifier">UPI ID or phone number</label>
+      <input id="identifier" name="identifier" placeholder="e.g. seller@okaxis or 9876543210" autocomplete="off" required>
+      <button type="submit">Check now</button>
+    </form>
+
+    <div id="result" class="result hidden"></div>
+
+    <details class="report-section">
+      <summary>Were you scammed? Report it here.</summary>
+      <form id="report-form" class="card">
+        <label for="r-identifier">UPI ID or phone number of the scammer</label>
+        <input id="r-identifier" name="identifier" placeholder="e.g. seller@okaxis or 9876543210" autocomplete="off" required>
+
+        <label for="r-category">What happened</label>
+        <select id="r-category" name="category" required>
+          <option value="fake_seller">Fake seller (took payment, never delivered)</option>
+          <option value="fake_customer_care">Fake customer care number</option>
+          <option value="qr_code_scam">QR code scam</option>
+          <option value="loan_app_fraud">Loan app fraud</option>
+          <option value="job_offer_scam">Fake job offer</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="r-description">What happened (optional, helps others)</label>
+        <textarea id="r-description" name="description" maxlength="500" rows="3"></textarea>
+
+        <button type="submit">Submit report</button>
+      </form>
+      <div id="report-result" class="result hidden"></div>
+    </details>
+
+    <footer>
+      <p>Reports are self-submitted and unverified — use this as one signal, not certainty. <a href="https://github.com/AdhiHub/upi-scam-checker" target="_blank" rel="noopener">Source on GitHub</a></p>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
