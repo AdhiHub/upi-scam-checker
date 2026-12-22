@@ -47,12 +47,44 @@ body {
   padding: 64px 24px 90px;
 }
 
+/* slim top-of-page loading indicator, GitHub/YouTube style */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #6b6b72, #f5f5f6);
+  z-index: 50;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.2s ease;
+}
+
+.progress-bar.active {
+  opacity: 1;
+  width: 70%;
+  transition: width 2.5s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.2s ease;
+}
+
+.progress-bar.done {
+  width: 100%;
+  opacity: 0;
+  transition: width 0.2s ease, opacity 0.4s ease 0.15s;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: 9px;
   margin-bottom: 40px;
   color: var(--gray);
+  opacity: 0;
+  animation: fadeDown 0.5s ease forwards;
 }
 
 .brand-mark {
@@ -78,6 +110,9 @@ h1 {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: fadeDown 0.55s ease forwards;
+  animation-delay: 0.08s;
 }
 
 .tagline {
@@ -86,6 +121,9 @@ h1 {
   line-height: 1.5;
   margin: 0 0 36px;
   max-width: 440px;
+  opacity: 0;
+  animation: fadeDown 0.55s ease forwards;
+  animation-delay: 0.16s;
 }
 
 .card {
@@ -97,7 +135,9 @@ h1 {
   flex-direction: column;
   gap: 12px;
   box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 20px 40px -24px rgba(0,0,0,0.6);
-  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.24s;
 }
 
 @keyframes rise {
@@ -105,11 +145,37 @@ h1 {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 label {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--gray);
   letter-spacing: 0.01em;
+}
+
+.type-chip {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  padding: 3px 9px;
+  border-radius: 100px;
+  opacity: 0.92;
+  animation: popIn 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.type-chip.hidden { display: none; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 0.92; transform: scale(1); }
 }
 
 input, select, textarea {
@@ -216,6 +282,7 @@ button.loading .btn-spinner { display: inline-block; }
   align-items: center;
   gap: 8px;
   transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .report-section summary::-webkit-details-marker { display: none; }
@@ -224,17 +291,42 @@ button.loading .btn-spinner { display: inline-block; }
 .chevron {
   display: inline-block;
   color: var(--gray-dim);
-  transition: transform 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   font-size: 12px;
 }
 
 .report-section[open] .chevron { transform: rotate(90deg); }
+
+/* animated expand/collapse for <details> via the content wrapper's grid trick —
+   override the browser default that display:none's everything when closed,
+   so our own grid-rows transition can animate the height instead */
+.report-section:not([open]) .report-body {
+  display: grid !important;
+}
+
+.report-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.report-section[open] .report-body {
+  grid-template-rows: 1fr;
+}
+
+.report-body > div {
+  overflow: hidden;
+  min-height: 0;
+}
 
 footer {
   margin-top: 56px;
   color: var(--gray-dim);
   font-size: 13px;
   line-height: 1.6;
+  opacity: 0;
+  animation: fadeDown 0.5s ease forwards;
+  animation-delay: 0.4s;
 }
 
 footer p { margin: 0 0 6px; }
