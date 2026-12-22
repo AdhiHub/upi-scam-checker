@@ -11,6 +11,7 @@ import hashlib
 import os
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -54,9 +55,19 @@ def hash_ip(ip: str) -> str:
     return hashlib.sha256(f"{salt}:{ip}".encode()).hexdigest()
 
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/")
+def serve_homepage():
+    from fastapi.responses import FileResponse
+
+    return FileResponse("app/static/index.html")
 
 
 @app.get("/check/{identifier}", response_model=CheckResult)
