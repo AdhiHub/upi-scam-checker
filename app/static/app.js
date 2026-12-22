@@ -9,14 +9,18 @@ function showResult(el, html, cls) {
   el.innerHTML = html;
 }
 
+function setLoading(button, isLoading) {
+  button.disabled = isLoading;
+  button.classList.toggle("loading", isLoading);
+}
+
 document.getElementById("check-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const identifier = document.getElementById("identifier").value.trim();
   const resultEl = document.getElementById("result");
   const button = e.target.querySelector("button");
 
-  button.disabled = true;
-  showResult(resultEl, "Checking…", "");
+  setLoading(button, true);
 
   try {
     const res = await fetch(`/check/${encodeURIComponent(identifier)}`);
@@ -42,7 +46,7 @@ document.getElementById("check-form").addEventListener("submit", async (e) => {
   } catch (err) {
     showResult(resultEl, "Couldn't reach the server. Please try again.", "error");
   } finally {
-    button.disabled = false;
+    setLoading(button, false);
   }
 });
 
@@ -54,8 +58,7 @@ document.getElementById("report-form").addEventListener("submit", async (e) => {
   const resultEl = document.getElementById("report-result");
   const button = e.target.querySelector("button");
 
-  button.disabled = true;
-  showResult(resultEl, "Submitting…", "");
+  setLoading(button, true);
 
   try {
     const res = await fetch("/report", {
@@ -75,6 +78,6 @@ document.getElementById("report-form").addEventListener("submit", async (e) => {
   } catch (err) {
     showResult(resultEl, "Couldn't reach the server. Please try again.", "error");
   } finally {
-    button.disabled = false;
+    setLoading(button, false);
   }
 });
