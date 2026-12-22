@@ -7,9 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <div class="noise"></div>
+  <div id="progress-bar" class="progress-bar"></div>
 
   <main class="wrap">
     <div class="brand">
@@ -26,7 +28,10 @@
     <p class="tagline">Paste a UPI ID or phone number. See if anyone's already been scammed by it.</p>
 
     <form id="check-form" class="card">
-      <label for="identifier">UPI ID or phone number</label>
+      <div class="label-row">
+        <label for="identifier">UPI ID or phone number</label>
+        <span id="type-chip" class="type-chip hidden"></span>
+      </div>
       <input id="identifier" name="identifier" placeholder="seller@okaxis  or  9876543210" autocomplete="off" required>
       <button type="submit">
         <span class="btn-label">Check now</span>
@@ -34,36 +39,38 @@
       </button>
     </form>
 
-    <div id="result" class="result hidden"></div>
+    <div id="result" class="result hidden" role="status" aria-live="polite"></div>
 
-    <details class="report-section">
+    <details class="report-section" id="report-details">
       <summary>
         <span class="chevron" aria-hidden="true">▸</span>
         Were you scammed? Report it here.
       </summary>
-      <form id="report-form" class="card">
-        <label for="r-identifier">UPI ID or phone number of the scammer</label>
-        <input id="r-identifier" name="identifier" placeholder="seller@okaxis  or  9876543210" autocomplete="off" required>
+      <div class="report-body"><div>
+        <form id="report-form" class="card">
+          <label for="r-identifier">UPI ID or phone number of the scammer</label>
+          <input id="r-identifier" name="identifier" placeholder="seller@okaxis  or  9876543210" autocomplete="off" required>
 
-        <label for="r-category">What happened</label>
-        <select id="r-category" name="category" required>
-          <option value="fake_seller">Fake seller (took payment, never delivered)</option>
-          <option value="fake_customer_care">Fake customer care number</option>
-          <option value="qr_code_scam">QR code scam</option>
-          <option value="loan_app_fraud">Loan app fraud</option>
-          <option value="job_offer_scam">Fake job offer</option>
-          <option value="other">Other</option>
-        </select>
+          <label for="r-category">What happened</label>
+          <select id="r-category" name="category" required>
+            <option value="fake_seller">Fake seller (took payment, never delivered)</option>
+            <option value="fake_customer_care">Fake customer care number</option>
+            <option value="qr_code_scam">QR code scam</option>
+            <option value="loan_app_fraud">Loan app fraud</option>
+            <option value="job_offer_scam">Fake job offer</option>
+            <option value="other">Other</option>
+          </select>
 
-        <label for="r-description">Details (optional, helps others)</label>
-        <textarea id="r-description" name="description" maxlength="500" rows="3" placeholder="What happened, briefly…"></textarea>
+          <label for="r-description">Details (optional, helps others)</label>
+          <textarea id="r-description" name="description" maxlength="500" rows="3" placeholder="What happened, briefly…"></textarea>
 
-        <button type="submit">
-          <span class="btn-label">Submit report</span>
-          <span class="btn-spinner" aria-hidden="true"></span>
-        </button>
-      </form>
-      <div id="report-result" class="result hidden"></div>
+          <button type="submit">
+            <span class="btn-label">Submit report</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <div id="report-result" class="result hidden" role="status" aria-live="polite"></div>
+      </div></div>
     </details>
 
     <footer>
