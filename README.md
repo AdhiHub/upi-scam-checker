@@ -2,6 +2,14 @@
 
 Check a UPI ID or phone number against crowdsourced scam reports **before** you pay a stranger online — for OLX/Facebook Marketplace sellers, "customer care" numbers, and QR code payments.
 
+**No installation needed to use it** — open the web page, type a UPI ID or phone number, get an instant answer. No login, no app to download.
+
+## Deploy your own copy in one click
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AdhiHub/upi-scam-checker)
+
+Render's free tier spins up a live public URL automatically from the `render.yaml` in this repo — no server setup, no command line.
+
 ## Why
 
 UPI fraud in India is common and growing: fake sellers who vanish after payment, fake customer-care numbers, and scam QR codes. There's no quick, free way to check "has this number scammed someone before?" before you pay. This is that check.
@@ -24,12 +32,21 @@ Categories: `fake_seller`, `fake_customer_care`, `qr_code_scam`, `loan_app_fraud
 
 ## Running locally
 
+**With Docker (simplest — one command, nothing else to install):**
+
+```bash
+docker build -t upi-scam-checker .
+docker run -p 8000:8000 upi-scam-checker
+```
+
+**Without Docker:**
+
 ```bash
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
 ```
 
-Visit `http://localhost:8000/docs` for interactive API docs.
+Then open `http://localhost:8000` in your browser — that's the actual usable web page. Developers can also hit `http://localhost:8000/docs` for interactive API docs.
 
 ## Tests
 
